@@ -2,7 +2,7 @@
 Empress is a microframework based on [amphp/http-server](https://github.com/amphp/http-server). It provides routing, data validation, after/before filters, status mappers and custom exception handlers on top of http-server.
 
 ## How do I run the examples?
-It's as easy as running a standard CLI app.
+It's as easy as running a standard CLI script.
 
 ```sh
 php examples/annotated_controller.php
