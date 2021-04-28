@@ -20,7 +20,7 @@ composer require empress-php/empress
 See the [examples](https://github.com/empress-php/empress/tree/master/examples) directory and other wiki pages for more information.
 
 ## Can I use blocking code in Empress?
-You can. You can also shoot yourself in the foot. Empress is fully async because it runs on [amphp/http-server](https://github.com/amphp/http-server). So no place for lone `fopen` or `file_get_contents` or their blocking friends. If you don't really know what all this async stuff is, head over to [Amp docs](https://amphp.org/).
+You can. You can also shoot yourself in the foot. Empress is fully async because it runs on [amphp/http-server](https://github.com/amphp/http-server). So no place for lone `fopen` or `file_get_contents` or their other blocking friends. If you don't really know what all this async stuff is, head over to [Amp docs](https://amphp.org/).
 
 ## I'm stuck and I need help
 Head over to [Issues](https://github.com/empress-php/empress/issues) and open a new issue with the question tag. I'd like to create an inclusive and diversity-embracing beginner-friendly community around the project especially because async PHP is still a mystery to most people. I'll be happy to answer your questions.
