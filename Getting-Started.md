@@ -3,9 +3,60 @@ Greetings weary traveler. Before we dive deep into Empress's features, let's jus
 
 ## Installing Empress
 ## Entry Point
-## Code Structure
+## Code layout
+Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish.
+
 ## Collecting Routes
+### Basics
+In Empress, we register routes using the `routes()` method on an application object:
+```php
+$app->routes(function (Routes $routes) {
+   $routes->get('/', fn (Context $ctx) => $ctx->html('<h1>Empress</h1>');
+});
+```
+In fact, this method accepts any callable as its parameter as long as it can be passed a `Routes` object. If we look at its method signature it becomes clear that it also accepts an instance of `RouteCollectorInterface`.
+
+```php
+public function routes(RouteCollectorInterface|callable $collector): void;
+```
+
+Armed with this knowledge we can create our own collector objects. They only need to implement the magic __invoke method.
+
+```php
+class MyCollector implements RouteCollectorInterface
+{
+    public function __invoke(Routes $routes): void
+    {
+        $routes->get('/', [$this, 'index']);
+    }
+    
+    public function index(Context $ctx)
+    {
+        $ctx->html('<h1>Cheese</h1>');
+    }
+}
+```
+The reason for the existence of this interface is a purely semantic one as from the point of view of typing it doesn't create any strong contract.
+
+### Collecting routes with attributes
+Since PHP 8 supports native attributes, Empress also provides a trait that you can use to have route collectors that look like plain old controllers in more conventional PHP frameworks.
+
+```php
+class MyController implements RouteCollectorInterface
+{
+    use AnnotatedRouteCollectorTrait;
+
+    #[Route('GET', '/')]
+    public function index(Context $ctx)
+    {
+        $ctx->html('<h1>Cheese</h1>');
+    }
+}
+```
+
 ## The Context Object
+
+
 ## Handling Routes
 ## Hello, Async World!
 ## Further Reading
