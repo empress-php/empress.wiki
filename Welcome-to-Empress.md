@@ -15,6 +15,7 @@ Empress is a flexible PHP 8 microframework for creating async web applications. 
 1. [Configuration]()
 1. [Formatting errors]()
 1. [Response streaming]()
+1. [Static content]()
 1. [Logging]()
 1. [Configuration]()
 1. [Middlewares]()
