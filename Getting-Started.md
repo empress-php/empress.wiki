@@ -30,7 +30,7 @@ class MyCollector implements RouteCollectorInterface
         $routes->get('/', [$this, 'index']);
     }
     
-    public function index(Context $ctx)
+    public function index(Context $ctx): void
     {
         $ctx->html('<h1>Cheese</h1>');
     }
@@ -47,12 +47,14 @@ class MyController implements RouteCollectorInterface
     use AnnotatedRouteCollectorTrait;
 
     #[Route('GET', '/')]
-    public function index(Context $ctx)
+    public function index(Context $ctx): void
     {
         $ctx->html('<h1>Cheese</h1>');
     }
 }
 ```
+
+You're not forced to extend any class to create a route collector, they are plain old PHP objects. This also makes it very easy to use a dependency injection solution of your choice. One of Empress's design principles is to not get in your way of doing things.
 
 ## The Context Object
 
