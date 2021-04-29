@@ -191,7 +191,7 @@ $ctx
 
 ### Hello, async world!
 
-Even though you're a weary traveler you're also very astute so you must have noticed that response body setters accept either a string or a stream. In Amp, a stream is an abstraction that lets you work with async I/O easily. For more information check out [its docs](https://amphp.org/byte-stream/). Meanwhile, let's use a stream that generates lines over time.
+Even though you're a weary traveler you're also very astute so you must have noticed that response body setters accept either a string or a stream. In Amp, a stream is an abstraction that lets you work with async I/O easily. For more information check out [its docs](https://amphp.org/byte-stream/). Meanwhile, let's use a stream that generates some strings over time.
 
 ```php
 <?php
