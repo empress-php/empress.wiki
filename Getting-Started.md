@@ -56,8 +56,36 @@ class MyController implements RouteCollectorInterface
 
 You're not forced to extend any class to create a route collector, they are plain old PHP objects. This also makes it very easy to use a dependency injection solution of your choice. One of Empress's design principles is to not get in your way of doing things.
 
-## The Context Object
+### Route types
+Empress supports handlers for all HTTP verbs. All attribute routes are compatible with corresponding `Routes` methods:
 
+```php
+$routes->get('/', /* ... */); // corresponds to #[Route('GET', '/')
+$routes->post('/form', /* ... */); // #[Route('POST', '/form')
+```
+
+For more information about handlers, check out [Basic Handlers](), [Handler Groups]() and [Filters](). In this guide we're going to focus on the most basic `GET` verb.
+
+## The Context Object
+Accessing request and response is done by calling methods on the Context object. Some of them are setters and some of them are getters.
+
+```php
+$ctx->response($stringOrStream); // sets the response body
+$ctx->html($stringOrSteam); // sets the response body and the content type to html
+$ctx->json($value); // sets the response body to $value by converting it to JSON
+
+$ctx->cookie($name); // gets a request cookie
+$ctx->method(); // gets the request method
+$ctx->userAgent(); // gets the user agent
+```
+
+The setters form a fluent interface:
+
+```php
+$ctx
+    ->html('<h1>Not found</h1>')
+    ->status(Status::NOT_FOUND);
+```
 
 ## Handling Routes
 ## Hello, Async World!
