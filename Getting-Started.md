@@ -241,7 +241,7 @@ $empress = new Empress($app);
 Loop::run([$empress, 'boot']);
 ```
 
-Now restart the server and run it again and then check out the response with curl:
+Now restart the server and then check out the response with curl:
 
 ```sh
 $ curl localhost:9000
