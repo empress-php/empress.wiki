@@ -3,7 +3,7 @@
 Empress is a flexible PHP 8 microframework for creating async web applications. Empress applications are run against an embedded instance of http-server which is a non-blocking HTTP application server written in pure PHP powered by [amphp/amp](https://github.com/amphp/amp).
 
 1. [FAQ](https://github.com/empress-php/empress/wiki/FAQ)
-1. [Getting Started]()
+1. [Getting Started](https://github.com/empress-php/empress/wiki/Getting-Started)
 1. [Basic handlers]()
 1. [Handler groups]()
 1. [Route collectors]()
