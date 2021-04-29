@@ -99,7 +99,7 @@ In fact, `routes()` accepts any callable as its parameter as long as it can be p
 public function routes(RouteCollectorInterface|callable $collector): void;
 ```
 
-Armed with this knowledge we can create our own collector objects. They only need to implement the magic __invoke method.
+Armed with this knowledge we can create our own collector objects. They only need to implement the magic `__invoke` method.
 
 ```php
 <?php
