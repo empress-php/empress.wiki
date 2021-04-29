@@ -257,7 +257,7 @@ Hello, Empress! Line: #8
 Hello, Empress! Line: #9
 ```
 
-You should see values appearing on your screen in 0.5 sec intervals.
+You should see values appearing on your screen in 0.5 sec intervals. We've just created our first Empress app that takes advantage of asynchronous response streaming. Phew!
 
 ## Further Reading
 Now that was a lot of stuff to process, right? Empress is so much more than this. Paired with such a powerful solution that Amp is, you can do awesome things with it. Make sure to check out the rest of the docs to find out more.
