@@ -30,7 +30,7 @@ Loop::run([$empress, 'boot']);
 ```
 
 ## Code layout
-Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` fill fail.
+Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` will fail.
 
 ## Running the app
 Now, open up your terminal and run the app using this command:
