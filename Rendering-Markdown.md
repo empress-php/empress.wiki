@@ -1,5 +1,5 @@
 ## Introduction
-In this tutorial you'll learn how to set up 
+In this tutorial you'll learn how to set up an async Markdown rendering service and pair it up with a simple Empress app.
 
 ## Dependencies
 Apart from a working Empress installation we'll need `commonmark`.
