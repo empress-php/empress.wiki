@@ -4,4 +4,4 @@ Below you'll find a list of tutorials that will help you solve some common probl
 1. [Dependency Injection]()
 1. [Custom Validators]()
 1. [Formatting Exceptions as JSON]()
-1. [Rendering Markdown]()
+1. [Rendering Markdown](https://github.com/empress-php/empress/wiki/Rendering-Markdown)
