@@ -149,7 +149,7 @@ Loop::run([$empress, 'boot']);
 
 ```
 
-Now open up your browser and you'll see a page that looks like this:
+Now open up `http://localhost:9000/hello-markdown` in your browser and you'll see a page that looks like this:
 
 ![](https://i.imgur.com/yGPzI3s.png)
 
