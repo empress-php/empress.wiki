@@ -27,6 +27,3 @@ Head over to [Issues](https://github.com/empress-php/empress/issues) and open a 
 
 ## Symfony/Laravel supports X but Empress doesn't
 First of all, Empress is a microframework and it strives to be like that forever. If you think that there is a feature missing in Empress, create an issue with the enhancement tag and let's have it up for discussion. All useful contributions are welcome.
-
-## Doesn't it have a logo or anything?
-No. I'm not a graphic designer and I have no idea how to create a nifty visual identity for the project - BUT: if you're good at it, email me and I'd be forever grateful if you could help out with that. It's not a problem if you take paid commissions.
