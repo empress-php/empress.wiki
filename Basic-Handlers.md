@@ -27,4 +27,7 @@ $app->routes(function (Routes $routes) {
 });
 ```
 
-Handler functions themselves are callables that accept a `Context` object. They are automatically run as coroutines which means that you can `yield` promises from them. 
+Handler functions themselves are callables that accept a `Context` object. They are automatically run as coroutines which means that you can `yield` promises from them.
+
+## Further reading
+Check out [Handler Groups](https://github.com/empress-php/empress/wiki/Handler-Groups) for more information.
