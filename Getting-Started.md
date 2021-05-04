@@ -8,7 +8,7 @@ First of all, create a Composer project and then add Empress as a dependency:
 $ composer init
 $ composer require empress/empress-php
 ```
-This will install the latest version of Empress and that's the only thing you need for now.
+This will install the latest version of Empress.
 
 ## Entry Point
 Next, we need to create an entry point for our application that we'll use to run it. Go ahead and create a `bin/app.php` file with the following contents:
