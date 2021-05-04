@@ -16,7 +16,6 @@ Next, we need to create an entry point for our application that we'll use to run
 ```php
 <?php
 
-use Amp\Loop;
 use Empress\Application;
 use Empress\Empress;
 
