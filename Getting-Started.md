@@ -40,7 +40,6 @@ $ vendor/bin/empress bin/app.php
 You will be greeted with this error:
 
 ```
-
     ______                                   
    / ____/___ ___  ____  ________  __________
   / __/ / __ `__ \/ __ \/ ___/ _ \/ ___/ ___/
