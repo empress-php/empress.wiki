@@ -65,10 +65,8 @@ Let's try running the app again to see if that works:
 ```php
 <?php
 
-use Amp\Loop;
 use Empress\Application;
 use Empress\Context;
-use Empress\Empress;
 use Empress\Routing\Routes;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -115,10 +113,8 @@ Armed with this knowledge we can create our own collector objects. They only nee
 ```php
 <?php
 
-use Amp\Loop;
 use Empress\Application;
 use Empress\Context;
-use Empress\Empress;
 use Empress\Routing\Routes;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -207,11 +203,9 @@ Even though you're a weary traveler you're also very astute so you must have not
 use Amp\ByteStream\InputStream;
 use Amp\ByteStream\IteratorStream;
 use Amp\Delayed;
-use Amp\Loop;
 use Amp\Producer;
 use Empress\Application;
 use Empress\Context;
-use Empress\Empress;
 use Empress\Routing\RouteCollector\AnnotatedRouteCollectorTrait;
 use Empress\Routing\RouteCollector\Attribute\Route;
 
