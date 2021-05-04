@@ -73,9 +73,8 @@ use Empress\Context;
 use Empress\Example\Markdown\MarkdownRenderer;
 use Empress\Routing\RouteCollector\AnnotatedRouteCollectorTrait;
 use Empress\Routing\RouteCollector\Attribute\Route;
-use Empress\Routing\RouteCollector\RouteCollectorInterface;
 
-class HelloMarkdownController implements RouteCollectorInterface
+class HelloMarkdownController
 {
     use AnnotatedRouteCollectorTrait;
 
@@ -143,13 +142,10 @@ $renderer = new MarkdownRenderer($converter);
 
 $app->routes(new HelloMarkdownController($renderer));
 
-$empress = new Empress($app);
-
-Loop::run([$empress, 'boot']);
-
+return $app;
 ```
 
-Now open up `http://localhost:9000/hello-markdown` in your browser and you'll see a page that looks like this:
+Run the app with `vendor/bin/empress bin/app.php` and open `http://localhost:9000/hello-markdown` in your browser. You'll see a page that looks like this:
 
 ![](https://i.imgur.com/yGPzI3s.png)
 
