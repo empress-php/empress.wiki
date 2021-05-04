@@ -17,7 +17,6 @@ Next, we need to create an entry point for our application that we'll use to run
 <?php
 
 use Empress\Application;
-use Empress\Empress;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
