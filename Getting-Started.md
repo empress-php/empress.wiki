@@ -24,25 +24,31 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 $app = Application::create(9000);
 
-$empress = new Empress($app);
-
-Loop::run([$empress, 'boot']);
+return $app;
 ```
 
 ## Code layout
-Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` will fail.
+Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. The bootstrapping file needs to return an instance of `Application`. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` will fail.
 
 ## Running the app
 Now, open up your terminal and run the app using this command:
 
 ```sh
-$ php bin/app.php
+$ vendor/bin/empress bin/app.php
 ```
 
 You will be greeted with this error:
 
 ```
-PHP Fatal error:  Uncaught Error: Router start failure: no routes registered
+
+    ______                                   
+   / ____/___ ___  ____  ________  __________
+  / __/ / __ `__ \/ __ \/ ___/ _ \/ ___/ ___/
+ / /___/ / / / / / /_/ / /  /  __(__  |__  ) 
+/_____/_/ /_/ /_/ .___/_/   \___/____/____/  
+               /_/
+Starting Empress... 
+Server startup error: Router start failure: no routes registered
 ```
 
 An app that cannot respond to any requests is a pretty useless one. Now let's see how we can add some routes to it to fix this.
@@ -76,16 +82,21 @@ $app->routes(function (Routes $routes) {
     $routes->get('/', fn (Context $ctx) => $ctx->html('<h1>Hello, Empress!</h1>'));
 });
 
-$empress = new Empress($app);
-
-Loop::run([$empress, 'boot']);
+return $app;
 ```
 
 ```sh
-$ php bin/app.php
+$ vendor/bin/empress bin/app.php
 
-[2021-04-29 18:38:02] Empress.info: Listening on http://0.0.0.0:9000/ [] []
-[2021-04-29 18:38:02] Empress.info: Listening on http://[::]:9000/ [] []
+    ______                                   
+   / ____/___ ___  ____  ________  __________
+  / __/ / __ `__ \/ __ \/ ___/ _ \/ ___/ ___/
+ / /___/ / / / / / /_/ / /  /  __(__  |__  ) 
+/_____/_/ /_/ /_/ .___/_/   \___/____/____/  
+               /_/
+Starting Empress...
+[2021-05-04 16:21:07] Empress.info: Listening on http://0.0.0.0:9000/  
+[2021-05-04 16:21:07] Empress.info: Listening on http://[::]:9000/  
 ```
 
 Yay, we're up and running our first app! Go ahead and open up your browser at `http://localhost:9000`:
@@ -93,10 +104,13 @@ Yay, we're up and running our first app! Go ahead and open up your browser at `h
 ![](https://i.imgur.com/YD82t6k.png)
 
 
-In fact, `routes()` accepts any callable as its parameter as long as it can be passed a `Routes` object. If we look at its method signature it becomes clear that it also accepts an instance of `RouteCollectorInterface`.
+In fact, `routes()` accepts any callable as its parameter as long as it can be passed a `Routes` object.
 
 ```php
-public function routes(RouteCollectorInterface|callable $collector): void;
+/**
+ * @param callable(Routes): void $collector
+ */
+public function routes(callable $collector): self
 ```
 
 Armed with this knowledge we can create our own collector objects. They only need to implement the magic `__invoke` method.
@@ -108,12 +122,11 @@ use Amp\Loop;
 use Empress\Application;
 use Empress\Context;
 use Empress\Empress;
-use Empress\Routing\RouteCollector\RouteCollectorInterface;
 use Empress\Routing\Routes;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-class MyCollector implements RouteCollectorInterface
+class MyCollector
 {
     public function __invoke(Routes $routes): void
     {
@@ -130,9 +143,7 @@ $app = Application::create(9000);
 
 $app->routes(new MyCollector());
 
-$empress = new Empress($app);
-
-Loop::run([$empress, 'boot']);
+return $app;
 ```
 
 If you restart the app you should see the same output in your browser. Wait - restart? Shouldn't it just work after we refresh the page? The answer is no. We're working in CLI mode which means that our code is loaded into memory and stays there for the lifetime of the process. It's important to remember this detail as it'll save you a lot of headache later on.
@@ -141,7 +152,7 @@ If you restart the app you should see the same output in your browser. Wait - re
 Since PHP 8 supports native attributes, Empress also provides a trait that you can use to have route collectors that look like controllers in more conventional PHP frameworks.
 
 ```php
-class MyCollector implements RouteCollectorInterface
+class MyCollector
 {
     use AnnotatedRouteCollectorTrait;
 
@@ -206,11 +217,10 @@ use Empress\Context;
 use Empress\Empress;
 use Empress\Routing\RouteCollector\AnnotatedRouteCollectorTrait;
 use Empress\Routing\RouteCollector\Attribute\Route;
-use Empress\Routing\RouteCollector\RouteCollectorInterface;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-class MyCollector implements RouteCollectorInterface
+class MyCollector
 {
     use AnnotatedRouteCollectorTrait;
 
@@ -236,9 +246,7 @@ $app = Application::create(9000);
 
 $app->routes(new MyCollector());
 
-$empress = new Empress($app);
-
-Loop::run([$empress, 'boot']);
+return $app;
 ```
 
 Now restart the server and then check out the response with curl:
