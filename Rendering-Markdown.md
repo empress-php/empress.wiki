@@ -6,9 +6,6 @@ Apart from a working Empress setup we'll need `commonmark`.
 
 ```sh
 $ composer require empress-php/empress \
-amphp/amp \
-amphp/file \
-amphp/byte-stream \
 league/commonmark
 ```
 
