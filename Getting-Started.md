@@ -6,7 +6,7 @@ First of all, create a Composer project and then add Empress as a dependency:
 
 ```sh
 $ composer init
-$ composer require empress-php/empress amphp/amp amphp/byte-stream
+$ composer require empress-php/empress
 ```
 This will install the latest version of Empress along with the dependencies we need.
 
