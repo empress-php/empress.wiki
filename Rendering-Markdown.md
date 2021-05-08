@@ -5,8 +5,7 @@ In this tutorial you'll learn how to set up an async Markdown rendering service 
 Apart from a working Empress setup we'll need `commonmark`.
 
 ```sh
-$ composer require empress-php/empress \
-league/commonmark
+$ composer require empress-php/empress league/commonmark
 ```
 
 ## Code layout
