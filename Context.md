@@ -102,6 +102,7 @@ WIP
 Note: in the future the signature will look like:
 ```php
 validatedForm(): Promise<WrappedForm>`
+```
 
 WIP
 
