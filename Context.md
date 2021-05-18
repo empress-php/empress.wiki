@@ -55,7 +55,15 @@ WIP
 WIP
 
 ### `redirect(string $uri, int $status = Status::FOUND): Context`
-Generates a redirect response. This function is different from `halt` in that doesn't stop processing the handler coroutine.
+Generates a redirect response. This function is different from `halt` in that doesn't stop processing the current handler coroutine.
+
+```php
+$ctx->redirect('/foo', Status::FOUND);
+$logger->info('This will be logged');
+
+$ctx->halt(Status::NOT FOUND);
+$logger->info('This will not be logged');
+```
 
 ### `removeCookie(string $name): Context`
 Removes a cookie from the response.
