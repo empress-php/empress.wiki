@@ -1,4 +1,6 @@
 ## Introduction
+The `Context` class provides an easy DSL-like interface for accessing response and request objects. The setter methods are used for preparing a response to be sent to the client while most getters retrieve data from the request - including route params and wildcards. Additionally, context objects can validate different part of incoming data - body, forms and parameters.
+
 ## Reference
 ### `attr(string $name): mixed`
 WIP
