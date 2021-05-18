@@ -55,40 +55,40 @@ WIP
 WIP
 
 ### `redirect(string $uri, int $status = Status::FOUND): Context`
-WIP
+Generates a redirect response. This function is different from `halt` in that doesn't stop processing the handler coroutine.
 
 ### `removeCookie(string $name): Context`
-WIP
+Removes a cookie from the response.
 
 ### `removeHeader(string $name): Context`
-WIP
+Removes a header from the response.
 
 ### `requestBody(): RequestBody`
-WIP
+Gets the request body. The request body can be `buffer`ed.
 
 ### `requestHeader(string $name): ?string`
-WIP
+Gets a request header.
 
 ### `response(InputStream|string $stringOrStream): Context`
-WIP
+Sets the response body to the specified string or stream. Read more about streams [here](https://amphp.org/byte-stream/).
 
 ### `responseBody(): InputStream|string`
-WIP
+Gets the response body. Useful when you need to append/modify the body inside filters or status/exception mappers. Note: in the future a `BodyBuilder` class might be introduced.
 
 ### `responseCookie(string $name, string $value = '', CookieAttributes $attributes = null): Context`
-WIP
+Sets a response cookie.
 
 ### `session(): Session`
-WIP
+Returns the session object associated with this request.
 
 ### `status(int $status, ?string $reason = null): Context`
-WIP
+Sets the response status and reason.
 
 ### `streamedForm(): Iterator`
 WIP
 
 ### `userAgent(): ?string`
-WIP
+Returns the user-agent string if it was set or null otherwise.
 
 ### `validatedBody(): Promise<ValidationContext>`
 Note: in the future the signature will look like:
