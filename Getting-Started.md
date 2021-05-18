@@ -176,12 +176,12 @@ For more information about handlers, check out [Basic Handlers](https://github.c
 In the examples above we used a `Context` object in our handlers to render HTML output. Accessing request and response is done by calling methods on this object.
 
 ```php
-// Getters
+// Setters
 $ctx->response($stringOrStream); // sets the response body
 $ctx->html($stringOrSteam); // sets the response body and the content type to HTML
 $ctx->json($value); // sets the response body to $value by encoding it as JSON
 
-// Setters
+// Getters
 $ctx->cookie($name); // gets a request cookie
 $ctx->method(); // gets the request method
 $ctx->userAgent(); // gets the user agent
