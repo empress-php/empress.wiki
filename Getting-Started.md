@@ -173,13 +173,15 @@ $routes->post('/form', /* ... */); // corresponds to
 For more information about handlers, check out [Basic Handlers](https://github.com/empress-php/empress/wiki/Basic-Handlers), [Handler Groups](https://github.com/empress-php/empress/wiki/Handler-Groups) and [Filters](https://github.com/empress-php/empress/wiki/Filters). In this guide we're going to focus on the most basic `GET` verb.
 
 ## The Context Object
-In the examples above we used a `Context` object in our handlers to render HTML output. Accessing request and response is done by calling methods on this object. Some of them are setters and some of them are getters.
+In the examples above we used a `Context` object in our handlers to render HTML output. Accessing request and response is done by calling methods on this object.
 
 ```php
+// Getters
 $ctx->response($stringOrStream); // sets the response body
 $ctx->html($stringOrSteam); // sets the response body and the content type to HTML
 $ctx->json($value); // sets the response body to $value by encoding it as JSON
 
+// Setters
 $ctx->cookie($name); // gets a request cookie
 $ctx->method(); // gets the request method
 $ctx->userAgent(); // gets the user agent
