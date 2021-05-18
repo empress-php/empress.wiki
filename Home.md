@@ -7,7 +7,7 @@ Empress is a flexible PHP 8 microframework for creating async web applications. 
 1. [FAQ](https://github.com/empress-php/empress/wiki/FAQ)
 1. [Getting Started](https://github.com/empress-php/empress/wiki/Getting-Started)
 1. [Basic handlers](https://github.com/empress-php/empress/wiki/Basic-Handlers)
-1. [Handler groups]()
+1. [Handler groups](https://github.com/empress-php/empress/wiki/Handler-Groups)
 1. [Route collectors]()
 1. [Context]()
 1. [Filters]()
