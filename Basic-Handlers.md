@@ -62,7 +62,7 @@ All available verbs can be used as the first parameter to the `Route` attribute.
 Route segments can be marked with a colon and a name (`:param`) that will be available inside the Context object as a route parameter.
 
 ``` php
-#[Route('GET'), '/articles/:id')
+#[Route('GET'), '/articles/:id')]
 public function getArticle(Context $ctx)
 {
     $id = $ctx['id']->to('int')->unwrap();
@@ -77,7 +77,7 @@ You can have multiple parameters inside a route - `/articles/:id/sortBy/:sortBy`
 Another useful route feature are wildcards. Wildcard is a catch-all parameter for when you don't care about its value but want to forward request to handlers no matter what that parameter stands for. One wildcard replaces one path segment:
 
 ```php
-#[Route('GET'), '/*/articles')
+#[Route('GET'), '/*/articles')]
 
 // Matches:
 // GET /foo/articles
