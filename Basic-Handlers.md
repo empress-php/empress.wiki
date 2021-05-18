@@ -58,5 +58,33 @@ class IndexController
 
 All available verbs can be used as the first parameter to the `Route` attribute.
 
+## Route parameters
+Route segments can be marked with a colon and a name (`:param`) that will be available inside the Context object as a route parameter.
+
+``` php
+#[Route('GET'), '/articles/:id')
+public function getArticle(Context $ctx)
+{
+    $id = $ctx['id']->to('int')->unwrap();
+
+    // Do something with $id
+}
+```
+
+You can have multiple parameters inside a route - `/articles/:id/sortBy/:sortBy`. Empress does not support matching parameters by regex - validators are flexible enough to express this succinctly in code.
+
+## Wildcards
+Another useful route feature are wildcards. Wildcard is a catch-all parameter for when you don't care about its value but want to forward request to handlers no matter what that parameter stands for. One wildcard replaces one path segment:
+
+```php
+#[Route('GET'), '/*/articles')
+
+// Matches:
+// GET /foo/articles
+// GET /bar/articles
+```
+
+You can have multiple wildcards inside a route - `/*/articles/*/foo`.
+
 ## Further reading
 Check out [Handler Groups](https://github.com/empress-php/empress/wiki/Handler-Groups) for more information.
