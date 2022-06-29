@@ -1,5 +1,5 @@
 ## Introduction
-Greetings weary traveler. Before we dive deep into Empress's features, let's just dip our toes first. As you probably already know, Empress is a fully async microframework for PHP 8. We will not discuss how it works under the hood because its internals are really just a layer on top of [amphp/http-server](https://github.com/amphp/http-server). You can refer to its documentation for more details. In this short guide we'll learn how to install Empress and we'll write our first hello world app. To make things a little bit more interesting, we'll stream our response in intervals.
+Greetings weary traveler. Before we dive deep into Empress's features, let's just dip our toes first. As you probably already know, Empress is a fully async microframework for PHP 8. We will not discuss how it works under the hood because its internals are really just a layer on top of [amphp/http-server](https://github.com/amphp/http-server). You can refer to its documentation for more details. In this short guide, we'll learn how to install Empress and we'll write our first hello world app. To make things a little bit more interesting, we'll stream our response in intervals.
 
 ## Installing Empress
 First of all, create a Composer project and then add Empress as a dependency:
@@ -26,7 +26,7 @@ return $app;
 ```
 
 ## Code layout
-Empress is unopinionated when it comes to code layout. Basically the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. The bootstrapping file needs to return an instance of `Application`. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` will fail.
+Empress is unopinionated when it comes to code layout. Basically, the only thing you need is the bootstrapping code. In theory, you could put all of your code in one file, should you so wish. The bootstrapping file needs to return an instance of `Application`. Make sure you set up autoloading for your Composer project. Otherwise loading `vendor/autoload.php` will fail.
 
 ## Running the app
 Now, open up your terminal and run the app using this command:
@@ -139,7 +139,7 @@ $app->routes(new MyCollector());
 return $app;
 ```
 
-If you restart the app you should see the same output in your browser. Wait - restart? Shouldn't it just work after we refresh the page? The answer is no. We're working in CLI mode which means that our code is loaded into memory and stays there for the lifetime of the process. It's important to remember this detail as it'll save you a lot of headache later on.
+If you restart the app you should see the same output in your browser. Wait - restart? Shouldn't it just work after we refresh the page? The answer is no. We're working in CLI mode which means that our code is loaded into memory and stays there for the lifetime of the process. It's important to remember this detail as it'll save you a lot of headaches later on.
 
 ### Collecting routes with attributes
 Since PHP 8 supports native attributes, Empress also provides a trait that you can use to have route collectors that look like controllers in more conventional PHP frameworks.
@@ -170,10 +170,10 @@ $routes->post('/form', /* ... */); // corresponds to
 #[Route('POST', '/form')
 ```
 
-For more information about handlers, check out [Basic Handlers](https://github.com/empress-php/empress/wiki/Basic-Handlers), [Handler Groups](https://github.com/empress-php/empress/wiki/Handler-Groups) and [Filters](https://github.com/empress-php/empress/wiki/Filters). In this guide we're going to focus on the most basic `GET` verb.
+For more information about handlers, check out [Basic Handlers](https://github.com/empress-php/empress/wiki/Basic-Handlers), [Handler Groups](https://github.com/empress-php/empress/wiki/Handler-Groups), and [Filters](https://github.com/empress-php/empress/wiki/Filters). In this guide, we're going to focus on the most basic `GET` verb.
 
 ## The Context Object
-In the examples above we used a `Context` object in our handlers to render HTML output. Accessing request and response is done by calling methods on this object.
+In the examples above we used a `Context` object in our handlers to render HTML output. Accessing requests and responses is done by calling methods on this object.
 
 ```php
 // Setters
@@ -258,7 +258,7 @@ Hello, Empress! Line: #8
 Hello, Empress! Line: #9
 ```
 
-You should see values appearing on your screen in 0.5 sec intervals. We've just created our first Empress app that takes advantage of asynchronous response streaming. Phew!
+You should see values appearing on your screen in 0.5-sec intervals. We've just created our first Empress app that takes advantage of asynchronous response streaming. Phew!
 
 ## Further Reading
 Now that was a lot of stuff to process, right? Empress is so much more than this. Paired with such a powerful solution that Amp is, you can do awesome things with it. Make sure to check out the rest of the docs to find out more. Maybe continue with [Basic Handlers](https://github.com/empress-php/empress/wiki/Basic-Handlers)?
