@@ -1,5 +1,5 @@
 ## Introduction
-Sometimes you want to group some handlers under a specific prefix. The `group()` method does exactly that:
+You can group handlers under a specific prefix using the `group()` method:
 
 ```php
 $app->routes(function (Routes $routes) {
