@@ -160,7 +160,7 @@ class MyCollector
 You're not forced to extend any class to create a route collector, they are plain old PHP objects. This also makes it very easy to use a dependency injection solution of your choice. One of Empress's design principles is to not get in your way of doing things.
 
 ### Route types
-Empress supports handlers for all HTTP verbs. All attribute routes are compatible with corresponding `Routes` methods:
+You can create handlers for all HTTP verbs that amphp/http-server has support for. All attribute routes are compatible with corresponding `Routes` methods:
 
 ```php
 $routes->get('/', /* ... */); // corresponds to
