@@ -12,7 +12,7 @@ Apart from that, Empress also supports [before and after filters](), [status map
 
 ## Registering routes
 ### Closure collectors
-Given an application object you can register new routes using the `routes()` method. This method accepts any callable that takes a `Routes` object as its argument. All routes must be registered before the app is started.
+Given an application object, you can register new routes using the `routes()` method. This method accepts any callable that takes a `Routes` object as its argument. All routes must be registered before the app is started.
 
 ```php
 $app = Application::create(8001);
@@ -74,7 +74,7 @@ public function getArticle(Context $ctx)
 You can have multiple parameters inside a route - `/articles/:id/sortBy/:sortBy`. Empress does not support matching parameters by regex - validators are flexible enough to express this succinctly in code.
 
 ## Wildcards
-Another useful route feature are wildcards. Wildcard is a catch-all parameter for when you don't care about its value but want to forward request to handlers no matter what that parameter stands for. One wildcard replaces one path segment:
+Another useful route feature is wildcards. Wildcard is a catch-all parameter for when you don't care about its value but want to forward requests to handlers no matter what that parameter stands for. One wildcard replaces one path segment:
 
 ```php
 #[Route('GET'), '/*/articles')]
