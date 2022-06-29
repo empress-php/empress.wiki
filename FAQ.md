@@ -26,4 +26,4 @@ You can. You can also shoot yourself in the foot. Empress is fully async because
 Head over to [Issues](https://github.com/empress-php/empress/issues) and open a new issue with the question tag. I'd like to create an inclusive and diversity-embracing beginner-friendly community around the project especially because async PHP is still a mystery to most people. I'll be happy to answer your questions.
 
 ## Symfony/Laravel supports X but Empress doesn't
-First of all, Empress is a microframework and it strives to be like that forever. If you think that there is a feature missing in Empress, create an issue with the enhancement tag and let's have it up for discussion. All useful contributions are welcome.
+First of all, Empress is a microframework and it strives to be like that forever. If you think that there is a feature missing in Empress, create an issue with the enhancement tag and let's have it up for discussion 🔥 All useful contributions are welcome.
