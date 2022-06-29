@@ -1,12 +1,12 @@
 ## Introduction
 Empress provides handlers for all of the most common HTTP verbs:
-- `DELETE`
 - `GET`
-- `HEAD`
-- `OPTIONS`
 - `POST`
 - `PATCH`
 - `PUT`
+- `DELETE`
+- `HEAD`
+- `OPTIONS`
 
 Apart from that, Empress also supports [before and after filters](), [status mappers]() and [exception mappers]().
 
